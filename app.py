@@ -6,7 +6,6 @@ from datetime import datetime
 from dateutil.relativedelta import relativedelta
 import time
 from io import StringIO
-from dotenv import load_dotenv
 import os
 import plotly.graph_objects as go
 import seaborn as sns
@@ -61,7 +60,7 @@ with row1_col1:
     'AMD': 'Advanced Micro Devices, Inc.',
     'AMGN': 'Amgen Inc.',
     'AMZN': 'Amazon.com Inc.',
-    'ASM.AS': 'ASM International N.V.',
+    'ANT': 'Anthropic',    'ASM.AS': 'ASM International N.V.',
     'ASML.AS': 'ASML Holding N.V.',
     'BAC': 'Bank of America Corp.',
     'BESI.AS': 'BE Semiconductor Industries N.V.',
@@ -102,6 +101,7 @@ with row1_col1:
     'SBUX': 'Starbucks Corporation',
     'SHELL.AS': 'Royal Dutch Shell Plc',
     'SHOP': 'Shopify Inc.',
+    'SPCX': 'SpaceX',
     'TSLA': 'Tesla, Inc.',
     'URW.PA': 'Unibail-Rodamco-Westfield SE',
     'V': 'Visa Inc.',
@@ -290,7 +290,7 @@ with row1_col1:
             # metric_col12.metric("Total Gaps", total)
         with row1_col3:
             st.subheader("Ticker Chart: " + symbol)
-            st.line_chart(data=df, x='date', y='close', color=None, width=0, height=0, use_container_width=True)
+            st.line_chart(data=df, x='date', y='close')
 
         with row3_col3:
             metric_col8 = st.columns(1)[0]
@@ -306,6 +306,6 @@ with row1_col1:
         with row4_col1:
             if not closed_gaps.empty:
                 st.subheader(f'Days to close a Gap, given the Gap Size ({len(all_gaps)})')  # dynamically include the count of gaps
-                st.scatter_chart(data=closed_gaps, x='duration', y='gap_size', use_container_width=True)
+                st.scatter_chart(data=closed_gaps, x='duration', y='gap_size', width='stretch')
             else:
                 st.write("No data available to display.")
