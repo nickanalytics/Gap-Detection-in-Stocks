@@ -240,14 +240,14 @@ with row1_col1:
                         'duration': duration
                     })
                     # Drop row from open_gaps DataFrame
-                    open_gaps.drop(index, inplace=True)
+                    open_gaps = open_gaps.drop(index)
 
             # Concatenate all new rows to closed_gaps DataFrame in one operation
             if new_rows:
                 closed_gaps = pd.concat([closed_gaps, pd.DataFrame(new_rows)], ignore_index=True)
 
             # Reset the index of open_gaps
-            open_gaps.reset_index(drop=True, inplace=True)
+            open_gaps = open_gaps.reset_index(drop=True)
             closed_gaps['duration'] = closed_gaps['duration'].astype(float)
 
             st.subheader(f'All Open Gaps ({len(open_gaps)})')  # dynamically include the count of same day gap closes
